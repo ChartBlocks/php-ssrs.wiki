@@ -1,9 +1,9 @@
-# Initialisation
+## Initialisation
 
 PHP-SSRS requires a few parameters on initialisation, the base URL of your reporting services installation (i.e. http://server/reportserver/), plus the username and password of a Reporting Services user with access to service and execution methods.
 
 
-# Example
+### Example
 ```php
 <?php
 require('library/SSRS/Report.php');
