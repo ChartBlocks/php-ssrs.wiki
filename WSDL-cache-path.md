@@ -9,12 +9,17 @@ The default cache path for storing the WSDL file is "/tmp". If you run the libra
 
 ## How to set the path?
 
-Setting the path is simple enough, although as of version 0.1.5 you have to apply it to the SoapExecution AND SoapService classes.
-
-After creating your instance of SSRS_Report, set the path like this:
+Setting the path is simple enough. Pass it as an option when instantiating SSRS_Report, like this:
 ```php
 <?php
+
+$options = array(
+  'username' => 'test',
+  'password' => '',
+  'cache_wsdl_path' => '/path/to/cache/file.cache'
+);
+
 $ssrs = new SSRS_Report('http://localhost/reportserver/', $options);
-$ssrs->getSoapExecution()->setCachePath('C:\path\to\writable\folder');
-$ssrs->getSoapService()->setCachePath('C:\path\to\writable\folder');
 ```
+
+As long as the directory and the file (if it already exists) are writeable, SSRS_Report will save a copy of the WSDL file there.
